@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/moCompartir" android:title="Compartir">
+        <menu>
+            <item android:id="@+id/moCopiarEnlace" android:title="Copiar enlace"/>
+            <item android:id="@+id/moEnviar" android:title="Enviar"/>
+        </menu>
+    </item>
+    <item android:id="@+id/moQuitarFav" android:title="Quitar de Favoritos"/>
+    <item android:id="@+id/moMarcarFav" android:title="Marcar como Favorito"/>
+    <item android:id="@+id/moEliminar" android:title="Eliminar"/>
+</menu>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">SyncList</string>
+    <string name="bienvenida">¡Bienvenido a SyncList!</string>
+    <string name="subtitulo">Organiza, comparte y gestiona tus listas con quien quieras.</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="aceptar_politicas">Al continuar, aceptas nuestros Términos de uso y Política de privacidad.</string>
+    <string name="usuario">Usuario</string>
+    <string name="ht_usuario">Introduce tu nombre de usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="ht_password">Introduce tu contraseña</string>
+    <string name="recuperar_password">¿Olvidaste tu contraseña?</string>
+    <string name="email">Correo electrónico</string>
+    <string name="ht_email">usuario@ejemplo.com</string>
+    <string name="requisito_password">Usa al menos 8 caracteres</string>
+    <string name="confirmar_password">Confirmar contraseña</string>
+    <string name="ht_confirmar_password">Repite tu contraseña</string>
+    <string name="tengo_cuenta">Ya tengo una cuenta</string>
+    <string name="ver_mas">Ver más</string>
+    <string name="favoritas">Favoritas</string>
+    <string name="desc_favoritas_sin">Aquí aparecerán las listas marcadas como favoritas</string>
+    <string name="desc_listas_sin">Aquí aparecerán las listas creadas</string>
+    <string name="crear_lista">+ Crear lista</string>
+    <string name="volver">Volver</string>
+    <string name="listas">Listas</string>
+    <string name="add_elemento">Añadir Elemento</string>
+</resources>

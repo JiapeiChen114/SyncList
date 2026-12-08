@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@+id/main"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/welcome">
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="200dp"
+        android:layout_height="180dp"
+        android:src="@drawable/logo_fondo_osc_deg"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"/>
+
+    <TextView
+        android:id="@+id/tvBienvenida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/bienvenida"
+        android:fontFamily="@font/roboto_medium"
+        android:textSize="28sp"
+        android:textColor="@color/textoPrincipalFondOsc"
+        android:layout_below="@id/logo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/subtitulo"
+        android:fontFamily="@font/roboto_regular"
+        android:textSize="18sp"
+        android:textColor="@color/textoPrincipalFondOsc"
+        android:layout_below="@id/tvBienvenida"
+        android:layout_centerHorizontal="true"
+        android:textAlignment="center"
+        android:layout_marginEnd="25dp"
+        android:layout_marginStart="25dp"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCrearCuenta"
+        android:layout_width="330dp"
+        android:layout_height="wrap_content"
+        android:text="@string/crear_cuenta"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:fontFamily="@font/roboto_medium"
+        android:background="@drawable/btn_relleno"
+        android:layout_above="@+id/btnIniciarSesion"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="30dp"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnIniciarSesion"
+        android:layout_width="330dp"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        android:textColor="@color/moradoOscuro"
+        android:fontFamily="@font/roboto_medium"
+        android:background="@drawable/btn_bordeado_blanco"
+        android:text="@string/login"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="100dp"/>
+</RelativeLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#B30909</color>
+    <color name="moradoOscuro">#7B2D9F</color>
+    <color name="textoAuxiliar">#85808A</color>
+    <color name="descripcion">#6B6470</color>
+    <color name="fondo">#FAF7FC</color>
+    <color name="textoPrincipal">#30243A</color>
+    <color name="lila">#C5A0D5</color>
+    <color name="textoPrincipalFondOsc">#F8F5FA</color>
+    <color name="detallesEnlaces">#8536A5</color>
+    <color name="fondoTBasica">#EDE0F7</color>
+    <color name="bordeTBasica">#D7B9FF</color>
+    <color name="fondoIcBasica">#C5A0D5</color>
+    <color name="fondoTPlanes">#FEF3EE</color>
+    <color name="fondoIcPlanes">#F5CEBA</color>
+</resources>

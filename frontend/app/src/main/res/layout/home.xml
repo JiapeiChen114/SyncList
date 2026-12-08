@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/main"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@+id/lyCabecera"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/moradoOscuro"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="100dp"
+            android:layout_height="24dp"
+            android:src="@drawable/logo_fondo_osc_hori"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <ImageButton
+            android:id="@+id/ibNoti"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_notifications"
+            android:background="@null"
+            android:layout_marginEnd="11dp"/>
+
+        <ImageButton
+            android:id="@+id/ibPerfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_account"
+            android:background="@null"/>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="20dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="30dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/tvSaludo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:fontFamily="@font/roboto_medium"
+                    android:textColor="@color/textoPrincipal"/>
+
+                <TextView
+                    android:id="@+id/tvActivos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textColor="@color/textoAuxiliar"
+                    android:layout_below="@id/tvSaludo"
+                    android:layout_marginBottom="20dp"/>
+
+                <TextView
+                    android:id="@+id/tvFavoritas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/favoritas"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/roboto_medium"
+                    android:textColor="@color/textoPrincipal"
+                    android:layout_below="@id/tvActivos"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:id="@+id/tvMasF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ver_mas"
+                    android:textColor="@color/detallesEnlaces"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:background="?attr/selectableItemBackground"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignBaseline="@id/tvFavoritas" />
+
+                <HorizontalScrollView
+                    android:id="@+id/hsvFavoritos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tvFavoritas"
+                    android:layout_marginBottom="25dp"
+                    android:requiresFadingEdge="horizontal"
+                    android:fadingEdgeLength="24dp"
+                    android:scrollbars="none">
+                
+                    <LinearLayout
+                        android:id="@+id/lyFavoritas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvDescFav"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="12sp"
+                            android:textColor="@color/textoAuxiliar"
+                            android:fontFamily="@font/roboto_regular"
+                            android:text="@string/desc_favoritas_sin" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/tvRecientes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/listas"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/roboto_medium"
+                    android:textColor="@color/textoPrincipal"
+                    android:layout_below="@id/hsvFavoritos"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:id="@+id/tvMasR"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ver_mas"
+                    android:textColor="@color/detallesEnlaces"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:background="?attr/selectableItemBackground"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignBaseline="@id/tvRecientes"/>
+
+                <LinearLayout
+                    android:id="@+id/lyListas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="20dp"
+                    android:layout_below="@id/tvRecientes">
+
+                    <TextView
+                        android:id="@+id/tvDescList"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:textColor="@color/textoAuxiliar"
+                        android:fontFamily="@font/roboto_regular"
+                        android:text="@string/desc_listas_sin"/>
+                </LinearLayout>
+            </RelativeLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnCrearLista"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/crear_lista"
+            android:backgroundTint="@color/moradoOscuro"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto_medium"
+            android:layout_gravity="end|bottom"
+            android:layout_marginBottom="35dp"
+            android:elevation="8dp"/>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/main"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/welcome">
+
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:src="@drawable/logo_fondo_osc_deg"
+        android:layout_gravity="center"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:background="@drawable/fondo_login_registro">
+
+        <LinearLayout
+            android:id="@+id/lyForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="40dp">
+
+            <TextView
+                android:id="@+id/tvTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/crear_cuenta"
+                android:textAlignment="center"
+                android:textSize="28sp"
+                android:fontFamily="@font/roboto_medium"
+                android:textColor="@color/textoPrincipal"
+                android:layout_margin="30dp"/>
+
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/email"
+                android:textColor="@color/textoPrincipal"
+                android:textSize="14sp"
+                android:fontFamily="@font/roboto_medium"
+                android:layout_marginStart="5dp"
+                android:layout_marginBottom="3dp"/>
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/campo_form"
+                android:hint="@string/ht_email"
+                android:fontFamily="@font/roboto_regular"
+                android:textSize="16sp"
+                android:inputType="textEmailAddress"/>
+
+            <TextView
+                android:id="@+id/tvUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/usuario"
+                android:textColor="@color/textoPrincipal"
+                android:textSize="14sp"
+                android:fontFamily="@font/roboto_medium"
+                android:layout_marginStart="5dp"
+                android:layout_marginBottom="3dp"
+                android:layout_marginTop="15dp"/>
+
+            <EditText
+                android:id="@+id/etUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/campo_form"
+                android:hint="@string/ht_usuario"
+                android:fontFamily="@font/roboto_regular"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/tvContra1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/password"
+                android:textColor="@color/textoPrincipal"
+                android:textSize="14sp"
+                android:fontFamily="@font/roboto_medium"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="3dp"/>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/etContra1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/campo_form"
+                    android:hint="@string/ht_password"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textSize="16sp"
+                    android:inputType="textPassword"/>
+
+                <ImageButton
+                    android:id="@+id/ibVisib1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_visibility_off"
+                    android:background="@null"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="12dp"/>
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvRequisito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/requisito_password"
+                android:textSize="12sp"
+                android:textColor="@color/textoAuxiliar"
+                android:layout_marginStart="5dp"/>
+
+            <TextView
+                android:id="@+id/tvContra2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/confirmar_password"
+                android:textColor="@color/textoPrincipal"
+                android:textSize="14sp"
+                android:fontFamily="@font/roboto_medium"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="3dp"/>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/etContra2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/campo_form"
+                    android:hint="@string/ht_confirmar_password"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textSize="16sp"
+                    android:inputType="textPassword"/>
+
+                <ImageButton
+                    android:id="@+id/ibVisib2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_visibility_off"
+                    android:background="@null"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="12dp"/>
+            </FrameLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCrearCuenta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:fontFamily="@font/roboto_medium"
+                android:background="@drawable/btn_relleno"
+                android:text="@string/crear_cuenta"
+                android:layout_marginTop="40dp"/>
+
+            <TextView
+                android:id="@+id/tvLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tengo_cuenta"
+                android:textColor="@color/moradoOscuro"
+                android:textAlignment="center"
+                android:layout_marginTop="25dp"
+                android:textSize="16sp"
+                android:fontFamily="@font/roboto_medium"/>
+
+            <TextView
+                android:id="@+id/tvTerminos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/aceptar_politicas"
+                android:textSize="12sp"
+                android:textColor="@color/textoAuxiliar"
+                android:fontFamily="@font/roboto_regular"
+                android:textAlignment="center"
+                android:layout_marginTop="30dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

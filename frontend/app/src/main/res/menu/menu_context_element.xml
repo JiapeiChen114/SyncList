@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/moEditar" android:title="Editar"/>
+    <item android:id="@+id/moFijar" android:title="Fijar arriba"/>
+    <item android:id="@+id/moEliminar" android:title="Eliminar elemento"/>
+</menu>
