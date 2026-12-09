@@ -3,3 +3,7 @@
 .gradle/
 **/build/
 local.properties
+
+# Variables de entorno y secretos
+.env
+.env.*
