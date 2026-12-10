@@ -1,7 +1,5 @@
 package com.example.synclist;
 
-import static com.example.synclist.model.DatosPrueba.usuarios;
-
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -21,9 +19,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.synclist.model.Usuario;
+import com.example.synclist.network.ApiConfig;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class RegistroActivity extends AppCompatActivity {
+    private static final String REGISTER_URL = ApiConfig.BASE_URL + "api/auth/register";
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final int CARACTERES_MIN = 8;
 
     @Override
@@ -47,8 +59,8 @@ public class RegistroActivity extends AppCompatActivity {
         btnRegistrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String email = campoEmail.getText().toString();
-                String user = campoUser.getText().toString();
+                String email = campoEmail.getText().toString().trim();
+                String user = campoUser.getText().toString().trim();
                 String contra1 = campoContra1.getText().toString();
                 String contra2 = campoContra2.getText().toString();
 
@@ -59,9 +71,6 @@ public class RegistroActivity extends AppCompatActivity {
                     validarCampoVacio(user, campoUser);
                     validarCampoVacio(contra1, campoContra1);
                     validarCampoVacio(contra2, campoContra2);
-                } else if (usuarios.stream().anyMatch(usuario -> usuario.getEmail().equals(email))) {
-                    marcarCampoIncorrecto(campoEmail);
-                    Toast.makeText(RegistroActivity.this, "Ya existe una cuenta con este correo", Toast.LENGTH_SHORT).show();
                 } else if(contra1.length()<CARACTERES_MIN){
                     marcarCampoIncorrecto(campoContra1);
                     requisitos.setTextColor(getResources().getColor(R.color.red));
@@ -69,14 +78,13 @@ public class RegistroActivity extends AppCompatActivity {
                 }else if(!contra1.equals(contra2)){
                     marcarCampoIncorrecto(campoContra2);
                     Toast.makeText(RegistroActivity.this, "Las contraseñas son distintas", Toast.LENGTH_SHORT).show();
+                }else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    campoEmail.setBackgroundResource(R.drawable.campo_form_incorrecto);
+                    Toast.makeText(RegistroActivity.this, "Introduce un correo electrónico válido", Toast.LENGTH_SHORT).show();
                 }else{
-                    Usuario nuevoUsuario = new Usuario(email, user, contra1);
-                    usuarios.add(nuevoUsuario);
-                    Intent intentReg = new Intent(RegistroActivity.this, HomeActivity.class);
-                    intentReg.putExtra("idUsuario", usuarios.indexOf(nuevoUsuario));
-                    startActivity(intentReg);
+                    btnRegistrar.setEnabled(false);
+                    hacerRegistro(user, email, contra1, campoEmail, btnRegistrar);
                 }
-
             }
         });
 
@@ -170,5 +178,101 @@ public class RegistroActivity extends AppCompatActivity {
 
             }
         });
+    }
+
+    private void hacerRegistro(String nombre, String email, String contrasena, EditText campoEmail, AppCompatButton btnRegistrar){
+        executorService.execute(()->{
+            HttpURLConnection con = null;
+
+            try {
+                URL url = new URL(REGISTER_URL);
+                con = (HttpURLConnection) url.openConnection();
+
+                con.setRequestMethod("POST");
+                con.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                con.setRequestProperty("Accept", "application/json");
+                con.setConnectTimeout(8000);
+                con.setReadTimeout(8000);
+                con.setDoOutput(true);
+
+                JSONObject cuerpo = new JSONObject();
+                cuerpo.put("nombre", nombre);
+                cuerpo.put("email", email);
+                cuerpo.put("contrasena", contrasena);
+
+                try(OutputStream os = con.getOutputStream()){
+                    os.write(cuerpo.toString().getBytes(StandardCharsets.UTF_8));
+                }
+
+                int codigo = con.getResponseCode();
+                String respuesta = leerRespuesta(codigo>=200 && codigo<300 ? con.getInputStream() : con.getErrorStream());
+
+                runOnUiThread(()->{
+                    btnRegistrar.setEnabled(true);
+
+                    if(codigo==HttpURLConnection.HTTP_CREATED || codigo==HttpURLConnection.HTTP_OK){
+                        try{
+                            JSONObject jsonResp = new JSONObject(respuesta);
+                            long idUsuario = jsonResp.optLong("id", -1L);
+                            String nombreUsuario = jsonResp.optString("nombre", nombre);
+                            String emailUsuario = jsonResp.optString("email", email);
+
+                            Toast.makeText(this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
+
+                            Intent intent = new Intent(RegistroActivity.this, HomeActivity.class);
+
+                            intent.putExtra("idUsuario", idUsuario);
+                            intent.putExtra("nombreUsuario", nombreUsuario);
+                            intent.putExtra("emailUsuario", emailUsuario);
+
+                            startActivity(intent);
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Error al leer la respuesta del servidor", Toast.LENGTH_SHORT).show();
+                        }
+                    } else if (codigo==HttpURLConnection.HTTP_CONFLICT) {
+                        marcarCampoIncorrecto(campoEmail);
+                        Toast.makeText(this, "Ya existe una cuenta con este correo", Toast.LENGTH_SHORT).show();
+                    } else if (codigo==HttpURLConnection.HTTP_BAD_REQUEST) {
+                        Toast.makeText(this, "Datos de registro no válidos", Toast.LENGTH_SHORT).show();
+                    }else {
+                        Toast.makeText(this, "Error del servidor (" + codigo + ")", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(()->{
+                    btnRegistrar.setEnabled(true);
+                    Toast.makeText(this, "No se pudo conectar con el servidor", Toast.LENGTH_SHORT).show();
+                });
+            }finally {
+                if(con!=null){
+                    con.disconnect();
+                }
+            }
+        });
+    }
+
+    private String leerRespuesta(InputStream is){
+        if(is==null){
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        try(BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))){
+            String linea;
+
+            while ((linea = br.readLine())!=null){
+                sb.append(linea);
+            }
+        }catch (Exception e){
+        }
+
+        return sb.toString();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executorService.shutdownNow();
     }
 }

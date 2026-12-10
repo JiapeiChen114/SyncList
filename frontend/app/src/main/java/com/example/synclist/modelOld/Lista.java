@@ -1,4 +1,4 @@
-package com.example.synclist.model;
+package com.example.synclist.modelOld;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,6 @@
 package com.example.synclist;
 
-import static com.example.synclist.model.DatosPrueba.usuarios;
+import static com.example.synclist.modelOld.DatosPrueba.usuarios;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -27,10 +27,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.synclist.model.Elemento;
-import com.example.synclist.model.Lista;
-import com.example.synclist.model.ListaPlanes;
-import com.example.synclist.model.Usuario;
+import com.example.synclist.modelOld.Elemento;
+import com.example.synclist.modelOld.Lista;
+import com.example.synclist.modelOld.ListaPlanes;
+import com.example.synclist.modelOld.Usuario;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
@@ -50,52 +50,52 @@ public class HomeActivity extends AppCompatActivity {
             return insets;
         });
 
-        Bundle extras = getIntent().getExtras();
-        int idUsuario = extras.getInt("idUsuario");
-        Usuario usuario = usuarios.get(idUsuario);
-
-        final TextView saludo = findViewById(R.id.tvSaludo);
-        String saludar = "¡Hola " + usuario.getNombre() + "!";
-        saludo.setText(saludar);
-
-        final TextView listasActivas = findViewById(R.id.tvActivos);
-        int activos = Math.toIntExact(usuario.getListas().stream().filter(lista -> !lista.isCompletado()).count());
-        String texActivos = "Tienes " + activos + " listas activas";
-        listasActivas.setText(texActivos);
+//        Bundle extras = getIntent().getExtras();
+//        int idUsuario = extras.getInt("idUsuario");
+//        Usuario usuario = usuarios.get(idUsuario);
+//
+//        final TextView saludo = findViewById(R.id.tvSaludo);
+//        String saludar = "¡Hola " + usuario.getNombre() + "!";
+//        saludo.setText(saludar);
+//
+//        final TextView listasActivas = findViewById(R.id.tvActivos);
+//        int activos = Math.toIntExact(usuario.getListas().stream().filter(lista -> !lista.isCompletado()).count());
+//        String texActivos = "Tienes " + activos + " listas activas";
+//        listasActivas.setText(texActivos);
 
         //Pintamos las listas en Favoritas
         final LinearLayout lyFavoritas = findViewById(R.id.lyFavoritas);
         final TextView sinFav = findViewById(R.id.tvDescFav);
 
-        List<Lista> listas = usuario.getListas();
-        List<Lista> listasFavoritas = listas.stream().filter(Lista::isFavorita).collect(Collectors.toList());
-
-        if(listasFavoritas.isEmpty()){
-            sinFav.setVisibility(TextView.VISIBLE);
-        }else{
-            sinFav.setVisibility(TextView.GONE);
-
-            for (Lista lista : listasFavoritas){
-                listaActual = lista;
-                MaterialCardView card = getCard(R.layout.card_fav, lyFavoritas, listaActual, idUsuario);
-                lyFavoritas.addView(card);
-            }
-        }
+//        List<Lista> listas = usuario.getListas();
+//        List<Lista> listasFavoritas = listas.stream().filter(Lista::isFavorita).collect(Collectors.toList());
+//
+//        if(listasFavoritas.isEmpty()){
+//            sinFav.setVisibility(TextView.VISIBLE);
+//        }else{
+//            sinFav.setVisibility(TextView.GONE);
+//
+//            for (Lista lista : listasFavoritas){
+//                listaActual = lista;
+//                MaterialCardView card = getCard(R.layout.card_fav, lyFavoritas, listaActual, idUsuario);
+//                lyFavoritas.addView(card);
+//            }
+//        }
 
         //Pintamos en Listas
         final LinearLayout lyListas = findViewById(R.id.lyListas);
         final TextView sinListas = findViewById(R.id.tvDescList);
 
-        if(listas.isEmpty()){
-            sinListas.setVisibility(View.VISIBLE);
-        }else{
-            sinListas.setVisibility(View.GONE);
-
-            for (Lista lista : listas){
-                MaterialCardView card = getCard(R.layout.card_lists, lyListas, lista, idUsuario);
-                lyListas.addView(card);
-            }
-        }
+//        if(listas.isEmpty()){
+//            sinListas.setVisibility(View.VISIBLE);
+//        }else{
+//            sinListas.setVisibility(View.GONE);
+//
+//            for (Lista lista : listas){
+//                MaterialCardView card = getCard(R.layout.card_lists, lyListas, lista, idUsuario);
+//                lyListas.addView(card);
+//            }
+//        }
 
 
         //Futuras implementaciones
@@ -150,7 +150,7 @@ public class HomeActivity extends AppCompatActivity {
         LayoutInflater inflater = LayoutInflater.from(this);
         View vista = inflater.inflate(plantilla, contenedor, false);
 
-        MaterialCardView card = vista.findViewById(R.id.card); //para el color del borde :b
+        MaterialCardView card = vista.findViewById(R.id.card);
         final ImageButton mas = vista.findViewById(R.id.ibMas);
         final ImageView icono = vista.findViewById(R.id.ivIcLista);
         final TextView titulo = vista.findViewById(R.id.tvNombreLista);
@@ -172,10 +172,10 @@ public class HomeActivity extends AppCompatActivity {
         card.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intentC = new Intent(HomeActivity.this, ListActivity.class);
-                intentC.putExtra("idLista", lista.getId());
-                intentC.putExtra("idUsuario", idUsuario);
-                startActivity(intentC);
+//                Intent intentC = new Intent(HomeActivity.this, ListActivity.class);
+//                intentC.putExtra("idLista", lista.getId());
+//                intentC.putExtra("idUsuario", idUsuario);
+//                startActivity(intentC);
             }
         });
 

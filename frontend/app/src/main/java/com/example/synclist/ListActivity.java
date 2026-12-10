@@ -1,6 +1,6 @@
 package com.example.synclist;
 
-import static com.example.synclist.model.DatosPrueba.usuarios;
+import static com.example.synclist.modelOld.DatosPrueba.usuarios;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -23,9 +23,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.synclist.model.Elemento;
-import com.example.synclist.model.Lista;
-import com.example.synclist.model.Usuario;
+import com.example.synclist.modelOld.Elemento;
+import com.example.synclist.modelOld.Lista;
+import com.example.synclist.modelOld.Usuario;
 
 import java.util.stream.Collectors;
 

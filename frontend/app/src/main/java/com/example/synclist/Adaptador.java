@@ -17,7 +17,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.synclist.model.Elemento;
+import com.example.synclist.modelOld.Elemento;
 
 import java.util.List;
 

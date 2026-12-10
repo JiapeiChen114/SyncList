@@ -1,4 +1,4 @@
-package com.example.synclist.model;
+package com.example.synclist.modelOld;
 
 public class ListaPlanes extends Lista{
     private double presupuestoDisponible;
